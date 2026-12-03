@@ -8,7 +8,9 @@ public class Transaction
 
     public Transaction(DateOnly date, string description, decimal amount)
     {
-        Date = date;
+        
+        Date = date; 
+        
         Description = description;
         Amount = amount;
     }
