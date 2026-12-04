@@ -3,21 +3,10 @@ using System.Diagnostics.CodeAnalysis;
 namespace Finance.Core;
 using System.Globalization;
 
-public class CsvParser : IStatementParser
+public class CsvParser
 {
 
-    public ImportResult Parse(TextReader reader)
-    {
-        string? line;
-        List<string> lines = new List<string>();
-        while ((line = reader.ReadLine()) is not null)
-        {
-            lines.Add(line);
-            
-        }
 
-        return ParseLines(lines);
-    }
 
     public bool TryParseLine(string csvLine, [NotNullWhen(true)] out Transaction? transaction, [NotNullWhen(false)] out string? error)
     {
@@ -87,4 +76,14 @@ public class CsvParser : IStatementParser
         ImportResult importResult = ParseLines(lines);
         return importResult;
     }
+
+    public static string[] Split(string line)
+    {
+        string[] splitLine = [];
+        
+        return splitLine;
+        
+    }
+
 }
+

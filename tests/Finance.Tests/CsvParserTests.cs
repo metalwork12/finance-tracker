@@ -130,4 +130,50 @@ public class CsvParserTests
         Assert.Single(result.Transactions);
         Assert.Empty(result.Errors);
     }
+
+    //Split function tests
+    [Fact]
+    public void Split_ThreeGoodRegularFields_SplitCorrectly()
+    {
+        string[] expectedLines = ["01/11/2026", "TESCO STORES", "23.45"];
+        string line = "01/11/2026,TESCO STORES,23.45";
+        string[] lines = CsvParser.Split(line);
+        Assert.Equal(expectedLines, lines);
+    }
+
+    [Fact]
+    public void Split_SingleFieldWithSpeechMarks_NotSplit()
+    {
+        string[] expectedLines = ["Smith, John"];
+        string line = "\"Smith, John\"";
+        string[] lines = CsvParser.Split(line);
+        Assert.Equal(expectedLines, lines);
+    }
+
+    [Fact]
+    public void Split_MultipleFieldsOneWithSpeechMarks_SplitCorrectly()
+    {
+        string[] expectedLines = ["01/11/2026", "TESCO, STORES", "23.45"];
+        string line = "01/11/2026,\"TESCO, STORES\",23.45";
+        string[] lines = CsvParser.Split(line);
+        Assert.Equal(expectedLines, lines);
+        
+    }
+    [Fact]
+    public void Split_EmptyMiddleField_CorrectlySplit()
+    {
+        string[] expectedLines = ["01/11/2026", "", "23.46"];
+        string line = "01/11/2026,\"\",23.46";
+        string[] lines = CsvParser.Split(line);
+        Assert.Equal(expectedLines, lines);
+    }
+
+    [Fact]
+    public void Split_SingleField_NoSplit()
+    {
+        string[] expectedLines = ["Test"];
+        string line = "Test";
+        string[] lines = CsvParser.Split(line);
+        Assert.Equal(expectedLines, lines);
+    }
 }
