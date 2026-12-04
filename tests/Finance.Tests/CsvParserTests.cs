@@ -3,13 +3,18 @@ namespace Finance.Tests;
 
 public class CsvParserTests
 {
-    //Parsing individual lines
+    // Parsing individual lines
+
     [Fact]
-    public void ParseLine_ValidLine_ReturnsTransaction()
+    public void TryParseLine_ValidLine_ReturnsTrueAndTransaction()
     {
         string line = "01/11/2026,TESCO STORES,-23.45";
         CsvParser parser = new CsvParser();
-        Transaction? transaction = parser.ParseLine(line);
+
+        bool success = parser.TryParseLine(line, out Transaction? transaction, out string? error);
+
+        Assert.True(success);
+        Assert.Null(error);
         Assert.NotNull(transaction);
         Assert.Equal(new DateOnly(2026, 11, 1), transaction.Date);
         Assert.Equal("TESCO STORES", transaction.Description);
@@ -17,18 +22,48 @@ public class CsvParserTests
     }
 
     [Fact]
-    public void ParseLine_TooFewFields_ReturnsNull()
+    public void TryParseLine_TooFewFields_ReturnsFalseWithError()
     {
         string line = "01/11/2026,TESCO STORES";
         CsvParser parser = new CsvParser();
-        Transaction? transaction = parser.ParseLine(line);
-        Assert.Equal(transaction , null);
+
+        bool success = parser.TryParseLine(line, out Transaction? transaction, out string? error);
+
+        Assert.False(success);
+        Assert.Null(transaction);
+        Assert.NotNull(error);
     }
-    
-    //Parsing multiple lines
 
     [Fact]
-    public void ParseLines_ValidLines_ReturnsTransactions()
+    public void TryParseLine_InvalidDate_ReturnsFalseWithError()
+    {
+        string line = "32/13/2026,TESCO STORES,-23.45";
+        CsvParser parser = new CsvParser();
+
+        bool success = parser.TryParseLine(line, out Transaction? transaction, out string? error);
+
+        Assert.False(success);
+        Assert.Null(transaction);
+        Assert.NotNull(error);
+    }
+
+    [Fact]
+    public void TryParseLine_InvalidAmount_ReturnsFalseWithError()
+    {
+        string line = "01/11/2026,TESCO STORES,abc";
+        CsvParser parser = new CsvParser();
+
+        bool success = parser.TryParseLine(line, out Transaction? transaction, out string? error);
+
+        Assert.False(success);
+        Assert.Null(transaction);
+        Assert.NotNull(error);
+    }
+
+    // Parsing multiple lines
+
+    [Fact]
+    public void ParseLines_ValidLines_ReturnsAllTransactions()
     {
         string[] lines =
         {
@@ -38,24 +73,30 @@ public class CsvParserTests
             "03/11/2026,NETFLIX,-10.99",
         };
         CsvParser parser = new CsvParser();
-        List<Transaction> transactions = parser.ParseLines(lines);
-        Assert.Equal(3, transactions.Count);
+
+        ImportResult result = parser.ParseLines(lines);
+
+        Assert.Equal(3, result.TransactionCount);
+        Assert.Equal(0, result.ImportErrorCount);
     }
 
     [Fact]
-    public void ParseLines_OnlyHeader_ReturnsEmptyTransactions()
+    public void ParseLines_OnlyHeader_ReturnsEmptyResult()
     {
         string[] lines =
         {
             "Date,Description,Amount",
         };
         CsvParser parser = new CsvParser();
-        List<Transaction> transactions = parser.ParseLines(lines);
-        Assert.Empty(transactions);
+
+        ImportResult result = parser.ParseLines(lines);
+
+        Assert.Empty(result.Transactions);
+        Assert.Empty(result.Errors);
     }
-    
+
     [Fact]
-    public void ParseLines_OneGoodOneBad_ReturnsOneTransactions()
+    public void ParseLines_OneGoodOneBad_RecordsErrorWithRowNumber()
     {
         string[] lines =
         {
@@ -64,11 +105,17 @@ public class CsvParserTests
             "02/11/2026,SALARY",
         };
         CsvParser parser = new CsvParser();
-        List<Transaction> transactions = parser.ParseLines(lines);
-        Assert.Equal(1, transactions.Count);
+
+        ImportResult result = parser.ParseLines(lines);
+
+        Assert.Single(result.Transactions);
+        ImportError importError = Assert.Single(result.Errors);
+        Assert.Equal(3, importError.RowNumber);
+        Assert.Equal("02/11/2026,SALARY", importError.Content);
     }
 
-    public void ParseLines_OneGoodOneEmpty_ReturnsOneTransactions()
+    [Fact]
+    public void ParseLines_OneGoodOneEmpty_SkipsBlankLineWithoutError()
     {
         string[] lines =
         {
@@ -77,9 +124,10 @@ public class CsvParserTests
             "03/11/2026,NETFLIX,-10.99",
         };
         CsvParser parser = new CsvParser();
-        List<Transaction> transactions = parser.ParseLines(lines);
-        Assert.Equal(1, transactions.Count);
+
+        ImportResult result = parser.ParseLines(lines);
+
+        Assert.Single(result.Transactions);
+        Assert.Empty(result.Errors);
     }
-    
-    
 }
