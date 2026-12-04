@@ -3,8 +3,22 @@ using System.Diagnostics.CodeAnalysis;
 namespace Finance.Core;
 using System.Globalization;
 
-public class CsvParser
+public class CsvParser : IStatementParser
 {
+
+    public ImportResult Parse(TextReader reader)
+    {
+        string? line;
+        List<string> lines = new List<string>();
+        while ((line = reader.ReadLine()) is not null)
+        {
+            lines.Add(line);
+            
+        }
+
+        return ParseLines(lines);
+    }
+
     public bool TryParseLine(string csvLine, [NotNullWhen(true)] out Transaction? transaction, [NotNullWhen(false)] out string? error)
     {
         string[] fields  = csvLine.Split(',');
@@ -12,7 +26,7 @@ public class CsvParser
         if (fields.Length != 3)
         {
             transaction = null;
-            error = $"Expected 3 fields but got " + fields.Length;
+            error = "Expected 3 fields but got " + fields.Length;
             return false;
         }
         //checks date is correct format
@@ -24,6 +38,7 @@ public class CsvParser
         }
         
         string description = fields[1].Trim();
+        //checks amount is correct format
         if (!Decimal.TryParse(fields[2], NumberStyles.Number, CultureInfo.InvariantCulture, out decimal amount))
         {
             transaction = null;
