@@ -1,32 +1,22 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Text;
 
 namespace Finance.Core;
 using System.Globalization;
 
-public class CsvParser : IStatementParser
+public class CsvParser
 {
 
-    public ImportResult Parse(TextReader reader)
-    {
-        string? line;
-        List<string> lines = new List<string>();
-        while ((line = reader.ReadLine()) is not null)
-        {
-            lines.Add(line);
-            
-        }
 
-        return ParseLines(lines);
-    }
 
     public bool TryParseLine(string csvLine, [NotNullWhen(true)] out Transaction? transaction, [NotNullWhen(false)] out string? error)
     {
-        string[] fields  = csvLine.Split(',');
+        List<string> fields  = CsvParser.Split(csvLine);
         //checks correct amount of fields found
-        if (fields.Length != 3)
+        if (fields.Count != 3)
         {
             transaction = null;
-            error = "Expected 3 fields but got " + fields.Length;
+            error = "Expected 3 fields but got " + fields.Count;
             return false;
         }
         //checks date is correct format
@@ -87,4 +77,33 @@ public class CsvParser : IStatementParser
         ImportResult importResult = ParseLines(lines);
         return importResult;
     }
+
+    public static List<string> Split(string line)
+    {
+        StringBuilder stringBuilder = new StringBuilder();
+        bool inQuotes = false;
+        List<String> splitLine = new List<string>();
+        foreach (char c in line)
+        {
+            if (c  == '"')
+            {
+                inQuotes = !inQuotes; 
+            }    
+            else if (c == ',' && !inQuotes)
+            {
+                splitLine.Add(stringBuilder.ToString());
+                stringBuilder.Clear();
+            }
+            else
+            {
+                stringBuilder.Append(c);
+            }
+        }
+        splitLine.Add(stringBuilder.ToString());
+        
+        return splitLine;
+        
+    }
+
 }
+
