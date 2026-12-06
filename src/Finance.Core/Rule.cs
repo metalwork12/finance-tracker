@@ -2,16 +2,17 @@ namespace Finance.Core;
 
 public class Rule
 {
-    public string Keyword { get; }
+    public int Id { get; set; }
+    public string Keyword { get; private set; }
 
-    public string Category { get;}
+    public string Category { get; private set; }
 
     //Lower number means higher priority
-    public int Priority { get; }
+    public int Priority { get; private set; }
     
-    public Rule(string keyWord, string category, int priority)
+    public Rule(string keyword, string category, int priority)
     {
-        Keyword = keyWord;
+        Keyword = keyword;
         Category = category;
         Priority = priority;
     }
