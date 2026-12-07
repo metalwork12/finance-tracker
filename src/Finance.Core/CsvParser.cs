@@ -4,7 +4,7 @@ using System.Text;
 namespace Finance.Core;
 using System.Globalization;
 
-public class CsvParser
+public class CsvParser : IStatementParser
 {
 
 
@@ -103,6 +103,17 @@ public class CsvParser
         
         return splitLine;
         
+    }
+
+    public ImportResult Parse(TextReader reader)
+    {
+        List<string> lines = new List<string>();
+        string? line;
+        while ((line = reader.ReadLine()) is not null)
+        {
+            lines.Add(line);
+        }
+        return ParseLines(lines);
     }
 
 }
