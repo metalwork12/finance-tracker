@@ -26,6 +26,16 @@ public class RulesController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Upload(string keyword, string category, int priority)
     {
-        return null;
+        if (keyword == null || category == null || priority == null)
+        {
+            TempData["Message"] = "Missing category";
+        }
+        else
+        {
+            _db.Rules.Add(new Rule(keyword, category, priority));
+            _db.SaveChanges();
+        }
+        return RedirectToAction("Index");
+
     }
 }
