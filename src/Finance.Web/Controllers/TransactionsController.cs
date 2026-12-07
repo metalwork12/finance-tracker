@@ -30,15 +30,29 @@ public class TransactionsController : Controller
         {
             return View();
         }
-
+        
         using var reader = new StreamReader(file.OpenReadStream());
         CsvParser parser = new CsvParser();
         ImportResult importResult= parser.Parse(reader);
         var rules = _db.Rules.ToList();
         new Categoriser(rules).CategoriseAll(importResult.Transactions);
-        _db.Transactions.AddRange(importResult.Transactions);
+        int duplicateCount = 0;
+        foreach (Transaction transaction in importResult.Transactions)
+        {
+            if (_db.Transactions.Any(t =>
+                    t.Date == transaction.Date && t.Amount == transaction.Amount &&
+                    t.Description == transaction.Description))
+            {
+                duplicateCount++;
+            }
+            else
+            {
+                _db.Transactions.Add(transaction);
+            }
+
+        }
         _db.SaveChanges();
-        TempData["Message"] = $"{importResult.TransactionCount} imported, {importResult.ImportErrorCount} skipped";
+        TempData["Message"] = $"{importResult.TransactionCount - duplicateCount} imported, {importResult.ImportErrorCount} skipped, {duplicateCount} duplicates";
         return RedirectToAction("Index");
     }
     
