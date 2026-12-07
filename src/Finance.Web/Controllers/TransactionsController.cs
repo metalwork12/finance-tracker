@@ -55,6 +55,6 @@ public class TransactionsController : Controller
         TempData["Message"] = $"{importResult.TransactionCount - duplicateCount} imported, {importResult.ImportErrorCount} skipped, {duplicateCount} duplicates";
         return RedirectToAction("Index");
     }
-    
 
+  
 }
