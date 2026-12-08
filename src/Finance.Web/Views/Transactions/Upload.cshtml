@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Upload page";
+    
+}
+
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to the Upload page.</h1>
+    <form method="post" enctype="multipart/form-data" asp-action="Upload" >
+         <input type="file" id="myFile" name="file" accept=".csv">
+        <input type="submit">
+    </form>
+</div>
