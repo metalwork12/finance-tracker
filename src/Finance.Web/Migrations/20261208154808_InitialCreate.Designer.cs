@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Finance.Web.Migrations
 {
     [DbContext(typeof(FinanceDbContext))]
-    [Migration("20261206002259_InitialCreate")]
+    [Migration("20261208154808_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

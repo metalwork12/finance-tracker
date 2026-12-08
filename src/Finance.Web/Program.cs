@@ -1,13 +1,11 @@
 using Finance.Web.Data;
-using Finance.Core;
 using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddDbContext<FinanceDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("Finance")));
-builder.Services.AddScoped<IStatementParser, CsvParser>();
+builder.Services.AddDbContext<FinanceDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("Finance")) );
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
