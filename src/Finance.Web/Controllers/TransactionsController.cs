@@ -1,3 +1,4 @@
+using System.Globalization;
 using Finance.Core;
 using Microsoft.AspNetCore.Mvc;
 using Finance.Web.Data;
@@ -11,9 +12,24 @@ public class TransactionsController : Controller
         _db = db;
     }
 
-    public IActionResult Index()
+    public IActionResult Index(string? category, string? month)
     {
-        var transactions = _db.Transactions.OrderByDescending(t => t.Date).ToList();
+        IQueryable<Transaction> query = _db.Transactions;
+        if (!string.IsNullOrWhiteSpace(category))
+        {
+            query = query.Where(t => t.Category == category);
+        }
+
+        if (!string.IsNullOrWhiteSpace(month) &&
+            DateOnly.TryParseExact(month + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly start))
+        {
+            DateOnly end = start.AddMonths(1);
+            query = query.Where(t => t.Date >= start && t.Date < end);
+        }
+        var transactions = query.OrderByDescending(t => t.Date).ToList();
+        ViewData["Categories"] = _db.Transactions.Select(t => t.Category).Distinct().OrderBy(c => c).ToList();
+        ViewData["Category"] = category;
+        ViewData["Month"] = month;
         return View(transactions);
     }
 
