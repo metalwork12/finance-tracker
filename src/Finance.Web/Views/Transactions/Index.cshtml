@@ -1,0 +1,35 @@
+
+@model List<Finance.Core.Transaction>
+@{
+    ViewData["Title"] = "Transactions Page";
+    
+}
+
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to the transactions page.</h1>
+    <table class = "table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+            </tr>
+     
+        </thead>
+        <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.Id</td>
+                <td>@t.Description</td>
+                <td>@t.Date.ToString("dd/MM/yyyy")</td>
+                <td>@t.Category</td>
+                <td>@t.Amount</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
