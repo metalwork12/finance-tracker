@@ -1,0 +1,42 @@
+@model List<Finance.Core.Rule>
+
+@{
+    ViewData["Title"] = "Rules page";
+}
+
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to the Rules page.</h1>
+    @if (TempData["Error"] != null)
+    {
+        <h2>@TempData["Error"]</h2>
+    }
+    else
+    {
+        <h2>@TempData["Message"]</h2>
+        <table class = "table">
+            <thead>
+            <tr>
+                <th>Id</th>
+                <th>Keyword</th>
+                <th>Category</th>
+                <th>Priority</th>
+            </tr>
+     
+            </thead>
+            <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Id</td>
+                    <td>@t.Keyword</td>
+                    <td>@t.Category</td>
+                    <td>@t.Priority</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+
+
+</div>

@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Upload page";
+    
+}
+
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to the Upload page.</h1>
+    <form method="post" asp-action="Upload" >
+        <input type="text" name="keyword" required="required", placeholder="keyword">
+        <input type="text" name="category" required="required", placeholder="category">
+        <input type="number" name="priority" required="required", placeholder="priority">
+
+        <input type="submit">
+    </form>
+</div>
