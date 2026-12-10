@@ -1,0 +1,31 @@
+-- Run with: sqlite3 finance.db < rules.sql
+-- Lower priority number = checked first
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('TESCO PETROL', 'Transport', 1);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('SALARY', 'Income', 2);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('MCDONALDS RESTAURANTS PAY', 'Income', 3);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('RENT', 'Housing', 5);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('COUNCIL TAX', 'Bills', 6);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('OCTOPUS ENERGY', 'Bills', 7);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('THREE MOBILE', 'Bills', 8);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('NETFLIX', 'Subscriptions', 10);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('SPOTIFY', 'Subscriptions', 11);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('PUREGYM', 'Health & Fitness', 12);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('TESCO', 'Groceries', 20);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('SAINSBURYS', 'Groceries', 21);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('ALDI', 'Groceries', 22);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('LIDL', 'Groceries', 23);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('COSTA', 'Coffee', 30);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('PRET', 'Coffee', 31);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('STARBUCKS', 'Coffee', 32);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('TFL', 'Transport', 40);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('GREATER ANGLIA', 'Transport', 41);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('TRAINLINE', 'Transport', 42);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('DELIVEROO', 'Eating Out', 50);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('JUST EAT', 'Eating Out', 51);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('NANDOS', 'Eating Out', 52);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('WAGAMAMA', 'Eating Out', 53);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('PUB', 'Eating Out', 54);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('AMAZON', 'Shopping', 60);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('ARGOS', 'Shopping', 61);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('JOHN LEWIS', 'Shopping', 62);
+INSERT INTO "Rules" ("Keyword", "Category", "Priority") VALUES ('GUITAR', 'Music', 70);
